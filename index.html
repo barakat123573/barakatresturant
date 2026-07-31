@@ -1,0 +1,2115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BARAKAT Restaurant — Fine Dining & Café</title>
+  <meta name="description" content="Premium dining experience — exquisite cuisine, artisan desserts, and handcrafted beverages." />
+
+  <!-- ═══════════════════════════════════════════════
+       FONTS
+  ═══════════════════════════════════════════════ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- ═══════════════════════════════════════════════
+       CDN LIBRARIES
+  ═══════════════════════════════════════════════ -->
+  <!-- Three.js — 3D particle background -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Lenis — smooth scrolling -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.23/bundled/lenis.min.js"></script>
+  <!-- GSAP + ScrollTrigger — premium animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <!-- Lucide icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ═══════════════════════════════════════════════════════════════
+   LOCATION RESTAURANT — style.css
+   Premium, polished luxury restaurant stylesheet
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────
+   1. CSS CUSTOM PROPERTIES (DESIGN TOKENS)
+───────────────────────────────────────── */
+:root {
+  /* Light theme (default) */
+  --bg:           #faf8f4;
+  --bg-alt:       #f2ede4;
+  --surface:      #ffffff;
+  --surface-alt:  #f7f3ec;
+  --border:       rgba(0,0,0,.08);
+  --text:         #1a1510;
+  --text-muted:   #6b6254;
+  --text-light:   #a89d90;
+  --accent:       #c9a96e;       /* warm gold */
+  --accent-deep:  #a07840;
+  --accent-light: #e8d5b0;
+  --red:          #d64e3f;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+
+  /* Spacing */
+  --space-xs:  .4rem;
+  --space-sm:  .8rem;
+  --space-md:  1.6rem;
+  --space-lg:  3.2rem;
+  --space-xl:  6.4rem;
+  --space-2xl: 9.6rem;
+
+  /* Layout */
+  --container:      1200px;
+  --radius:         12px;
+  --radius-lg:      24px;
+  --radius-pill:    999px;
+
+  /* Transitions */
+  --ease:           cubic-bezier(.4,0,.2,1);
+  --ease-spring:    cubic-bezier(.34,1.56,.64,1);
+  --dur-fast:       150ms;
+  --dur-mid:        300ms;
+  --dur-slow:       600ms;
+
+  /* Shadows */
+  --shadow-sm:  0 1px 4px rgba(0,0,0,.06);
+  --shadow-md:  0 4px 20px rgba(0,0,0,.10);
+  --shadow-lg:  0 12px 48px rgba(0,0,0,.14);
+  --shadow-xl:  0 24px 80px rgba(0,0,0,.18);
+  --shadow-gold: 0 8px 32px rgba(201,169,110,.25);
+
+  /* Navbar */
+  --nav-h: 72px;
+}
+
+/* ── Dark theme ──────────────────────────── */
+[data-theme="dark"] {
+  --bg:           #0e0c09;
+  --bg-alt:       #16130e;
+  --surface:      #1e1a14;
+  --surface-alt:  #26211a;
+  --border:       rgba(255,255,255,.08);
+  --text:         #f0ead8;
+  --text-muted:   #a89d90;
+  --text-light:   #6b6254;
+  --accent:       #d4ad72;
+  --accent-deep:  #e8c98a;
+  --accent-light: #3d3020;
+  --shadow-sm:  0 1px 4px rgba(0,0,0,.3);
+  --shadow-md:  0 4px 20px rgba(0,0,0,.5);
+  --shadow-lg:  0 12px 48px rgba(0,0,0,.6);
+  --shadow-gold: 0 8px 32px rgba(212,173,114,.15);
+}
+
+/* ─────────────────────────────────────────
+   2. RESET & BASE
+───────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: 62.5%;    /* 1rem = 10px */
+  scroll-behavior: auto; /* Lenis handles smooth scroll */
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+  overflow-x: hidden;
+  transition: background var(--dur-slow) var(--ease),
+              color     var(--dur-slow) var(--ease);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: var(--radius-pill); }
+
+img, video { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+button { cursor: pointer; border: none; background: none; font: inherit; }
+
+/* ─────────────────────────────────────────
+   3. LAYOUT HELPERS
+───────────────────────────────────────── */
+.container {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: clamp(2rem, 5vw, 6rem);
+}
+
+.section-pad { padding-block: var(--space-2xl); }
+
+.section-eyebrow {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: var(--space-sm);
+  display: block;
+}
+.section-eyebrow.light { color: var(--accent-light); }
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 5vw, 6rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: var(--space-lg);
+}
+.section-title.light { color: #faf8f4; }
+.section-title em { font-style: italic; color: var(--accent); }
+
+/* ─────────────────────────────────────────
+   4. BUTTONS
+───────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .8rem;
+  padding: 1.4rem 3.2rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  transition: all var(--dur-mid) var(--ease-spring);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,.15);
+  opacity: 0;
+  transition: opacity var(--dur-fast);
+}
+.btn:hover::after { opacity: 1; }
+
+.btn--primary {
+  background: var(--accent);
+  color: #1a1510;
+  box-shadow: var(--shadow-gold);
+}
+.btn--primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 40px rgba(201,169,110,.4);
+}
+
+.btn--ghost {
+  border: 1.5px solid var(--accent);
+  color: var(--text);
+}
+.btn--ghost:hover {
+  background: var(--accent);
+  color: #1a1510;
+  transform: translateY(-2px);
+}
+
+.btn--white {
+  background: #faf8f4;
+  color: #1a1510;
+  box-shadow: var(--shadow-md);
+}
+.btn--white:hover { transform: translateY(-2px) scale(1.02); box-shadow: var(--shadow-lg); }
+
+/* ─────────────────────────────────────────
+   5. THREE.JS CANVAS
+───────────────────────────────────────── */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .5;
+  transition: opacity var(--dur-slow);
+}
+[data-theme="dark"] #bg-canvas { opacity: .7; }
+
+/* ─────────────────────────────────────────
+   6. LOADER
+───────────────────────────────────────── */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: background var(--dur-slow);
+}
+
+.loader__inner {
+  text-align: center;
+}
+
+.loader__logo {
+  font-family: var(--font-display);
+  font-size: 4.8rem;
+  font-weight: 300;
+  letter-spacing: .12em;
+  color: var(--text);
+  display: flex;
+  align-items: baseline;
+  gap: .2rem;
+  margin-bottom: 3.2rem;
+  overflow: hidden;
+}
+
+.loader__logo-mark {
+  font-size: 6rem;
+  color: var(--accent);
+  display: inline-block;
+}
+
+.loader__logo-text {
+  display: inline-block;
+  opacity: 0;
+  transform: translateX(-10px);
+  animation: logoIn .8s .3s var(--ease-spring) forwards;
+}
+
+@keyframes logoIn {
+  to { opacity: 1; transform: none; }
+}
+
+.loader__bar-wrap {
+  width: 240px;
+  height: 2px;
+  background: var(--border);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  margin-inline: auto;
+  margin-bottom: 2rem;
+}
+
+.loader__bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent), var(--accent-light));
+  border-radius: var(--radius-pill);
+  animation: loadBar 2s var(--ease) forwards;
+}
+
+@keyframes loadBar {
+  0%   { width: 0; }
+  60%  { width: 80%; }
+  100% { width: 100%; }
+}
+
+.loader__tagline {
+  font-size: 1.2rem;
+  letter-spacing: .14em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  animation: fadeIn .8s .6s both;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.loader.hide {
+  pointer-events: none;
+  animation: loaderOut .6s var(--ease) forwards;
+}
+
+@keyframes loaderOut {
+  to { opacity: 0; transform: translateY(-100%); }
+}
+
+/* ─────────────────────────────────────────
+   7. NAVBAR
+───────────────────────────────────────── */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  height: var(--nav-h);
+  transition: all var(--dur-mid) var(--ease);
+}
+
+/* transparent state (top of page) */
+.navbar--transparent { background: transparent; }
+
+/* scrolled glass state */
+.navbar--scrolled {
+  background: rgba(250,248,244,.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+[data-theme="dark"] .navbar--scrolled {
+  background: rgba(14,12,9,.85);
+}
+
+.navbar__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo */
+.navbar__logo {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 300;
+  letter-spacing: .1em;
+  color: var(--text);
+  display: flex;
+  align-items: baseline;
+  gap: .2rem;
+  transition: opacity var(--dur-fast);
+}
+.navbar__logo:hover { opacity: .75; }
+.navbar__logo-mark { color: var(--accent); font-size: 2.8rem; }
+
+/* Links */
+.navbar__links {
+  display: flex;
+  gap: 3.2rem;
+}
+@media (max-width: 768px) { .navbar__links { display: none; } }
+
+.navbar__link {
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  position: relative;
+  transition: color var(--dur-fast);
+}
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 50%; right: 50%;
+  height: 1.5px;
+  background: var(--accent);
+  transition: left var(--dur-mid) var(--ease), right var(--dur-mid) var(--ease);
+}
+.navbar__link:hover { color: var(--text); }
+.navbar__link:hover::after { left: 0; right: 0; }
+
+/* Actions */
+.navbar__actions { display: flex; align-items: center; gap: .4rem; }
+
+.navbar__btn {
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  transition: all var(--dur-fast);
+}
+.navbar__btn:hover {
+  color: var(--text);
+  background: var(--surface-alt);
+}
+.navbar__btn i { width: 18px; height: 18px; }
+
+/* Theme toggle icons */
+.icon-moon { display: none; }
+[data-theme="dark"] .icon-sun  { display: none; }
+[data-theme="dark"] .icon-moon { display: block; }
+
+/* Hamburger */
+.navbar__hamburger { flex-direction: column; gap: 5px; }
+.navbar__hamburger span {
+  display: block; width: 20px; height: 1.5px;
+  background: var(--text-muted);
+  transition: all var(--dur-mid) var(--ease);
+  border-radius: 2px;
+}
+.navbar__hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.navbar__hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.navbar__hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+@media (min-width: 769px) { .navbar__hamburger { display: none; } }
+
+/* ─────────────────────────────────────────
+   8. MOBILE NAV OVERLAY
+───────────────────────────────────────── */
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  transform: translateX(100%);
+  transition: transform var(--dur-slow) var(--ease);
+}
+.mobile-nav.open { transform: none; }
+
+.mobile-nav__close {
+  position: absolute;
+  top: 2rem; right: 2rem;
+  width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: var(--surface-alt);
+  color: var(--text);
+  transition: background var(--dur-fast);
+}
+.mobile-nav__close:hover { background: var(--border); }
+
+.mobile-nav__links { text-align: center; }
+.mobile-nav__links li { overflow: hidden; }
+
+.mobile-link {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 8vw, 5.6rem);
+  font-weight: 300;
+  color: var(--text);
+  letter-spacing: .04em;
+  display: block;
+  padding: .4rem 0;
+  transition: color var(--dur-fast);
+}
+.mobile-link:hover { color: var(--accent); }
+
+.mobile-nav__tagline {
+  font-size: 1.2rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-top: 2rem;
+}
+
+/* ─────────────────────────────────────────
+   9. SEARCH OVERLAY
+───────────────────────────────────────── */
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  background: rgba(14,12,9,.95);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-mid) var(--ease);
+}
+.search-overlay.open { opacity: 1; pointer-events: all; }
+
+.search-overlay__close {
+  position: absolute;
+  top: 2.4rem; right: 2.4rem;
+  width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  color: #faf8f4;
+  opacity: .6;
+  transition: opacity var(--dur-fast);
+}
+.search-overlay__close:hover { opacity: 1; }
+
+.search-overlay__inner {
+  width: min(90vw, 640px);
+  text-align: center;
+}
+
+.search-overlay__label {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 2rem;
+}
+
+.search-overlay input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid rgba(255,255,255,.2);
+  color: #faf8f4;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4vw, 4rem);
+  font-weight: 300;
+  text-align: center;
+  padding: 1.2rem;
+  outline: none;
+  transition: border-color var(--dur-fast);
+}
+.search-overlay input:focus { border-color: var(--accent); }
+.search-overlay input::placeholder { color: rgba(255,255,255,.25); }
+
+.search-results {
+  margin-top: 3.2rem;
+  max-height: 50vh;
+  overflow-y: auto;
+  text-align: left;
+  display: grid;
+  gap: .8rem;
+}
+
+.search-result-item {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: var(--radius);
+  padding: 1.4rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background var(--dur-fast);
+  animation: resultIn .3s var(--ease) both;
+}
+.search-result-item:hover { background: rgba(255,255,255,.1); }
+
+@keyframes resultIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.search-result-item__left { display: flex; flex-direction: column; gap: .3rem; }
+.search-result-item__name  { color: #faf8f4; font-size: 1.5rem; font-weight: 500; }
+.search-result-item__cat   { color: rgba(255,255,255,.4); font-size: 1.1rem; letter-spacing: .06em; }
+.search-result-item__price { color: var(--accent); font-family: var(--font-display); font-size: 1.8rem; }
+.search-no-result {
+  color: rgba(255,255,255,.4);
+  text-align: center;
+  font-size: 1.4rem;
+  padding: 2rem;
+}
+
+/* ─────────────────────────────────────────
+   10. HERO
+───────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-top: var(--nav-h);
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* REPLACE this gradient with a real hero background image */
+.hero__bg-gradient {
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,169,110,.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 80% at 20% 80%, rgba(201,169,110,.06) 0%, transparent 50%);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+}
+
+.hero__eyebrow {
+  font-size: 1.2rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 2rem;
+  display: block;
+  overflow: hidden;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(5.6rem, 9vw, 12rem);
+  font-weight: 300;
+  line-height: .95;
+  letter-spacing: -.01em;
+  color: var(--text);
+  margin-bottom: 3.2rem;
+}
+
+.hero__title-line { display: block; overflow: hidden; }
+.hero__title-line.italic { font-style: italic; color: var(--accent); }
+
+.hero__subtitle {
+  font-size: 1.6rem;
+  color: var(--text-muted);
+  margin-bottom: 4rem;
+  letter-spacing: .04em;
+}
+
+.hero__actions { display: flex; gap: 1.6rem; flex-wrap: wrap; }
+
+.hero__scroll-hint {
+  position: absolute;
+  bottom: 4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  z-index: 2;
+  animation: bounceDown 2s infinite ease-in-out;
+}
+@keyframes bounceDown {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(6px); }
+}
+.hero__scroll-line {
+  width: 1.5px;
+  height: 48px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  display: block;
+}
+.hero__scroll-text {
+  font-size: 1rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+/* ─────────────────────────────────────────
+   11. ABOUT
+───────────────────────────────────────── */
+.about { background: var(--bg-alt); position: relative; overflow: hidden; }
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+  margin-bottom: var(--space-xl);
+}
+@media (max-width: 768px) { .about__grid { grid-template-columns: 1fr; } }
+
+.about__body {
+  color: var(--text-muted);
+  font-size: 1.7rem;
+  line-height: 1.8;
+  margin-bottom: var(--space-lg);
+}
+
+.about__pillars { display: flex; flex-direction: column; gap: 1.2rem; }
+.about__pillars li {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  font-size: 1.5rem;
+  color: var(--text-muted);
+}
+.pillar-icon { color: var(--accent); font-size: 1rem; }
+
+/* Image mosaic */
+.about__mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 1.2rem;
+  height: 480px;
+}
+
+.about__img { border-radius: var(--radius-lg); overflow: hidden; }
+.about__img--1 { grid-row: 1 / 3; }
+.about__img--2 { grid-column: 2; grid-row: 1; }
+.about__img--3 { grid-column: 2; grid-row: 2; }
+
+/* Placeholder styles — remove when real images are added */
+.about__img-placeholder {
+  width: 100%; height: 100%;
+  background: var(--surface-alt);
+  border: 1.5px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+  font-size: 1.3rem;
+  text-align: center;
+  transition: background var(--dur-fast);
+}
+.about__img:hover .about__img-placeholder { background: var(--accent-light); }
+
+/* Stats */
+.about__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 600px) { .about__stats { grid-template-columns: repeat(2,1fr); } }
+
+.stat { text-align: center; }
+.stat__num {
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 5vw, 5.6rem);
+  font-weight: 300;
+  color: var(--accent);
+  display: block;
+  line-height: 1;
+}
+.stat__label {
+  font-size: 1.2rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: .8rem;
+  display: block;
+}
+
+/* ─────────────────────────────────────────
+   12. MENU
+───────────────────────────────────────── */
+.menu { background: var(--bg); }
+
+/* Category tabs */
+.menu__tabs-wrap {
+  position: relative;
+  margin-bottom: var(--space-lg);
+}
+
+.menu__tabs {
+  display: flex;
+  gap: .8rem;
+  overflow-x: auto;
+  padding-bottom: 1.2rem;
+  scrollbar-width: none;
+}
+.menu__tabs::-webkit-scrollbar { display: none; }
+
+.menu__tabs-fade-left,
+.menu__tabs-fade-right {
+  position: absolute;
+  top: 0; bottom: 1.2rem;
+  width: 48px;
+  pointer-events: none;
+  z-index: 2;
+}
+.menu__tabs-fade-left  { left: 0;  background: linear-gradient(to right, var(--bg), transparent); }
+.menu__tabs-fade-right { right: 0; background: linear-gradient(to left,  var(--bg), transparent); }
+
+.menu__tab {
+  white-space: nowrap;
+  padding: 1rem 2.4rem;
+  border-radius: var(--radius-pill);
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: var(--text-muted);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: all var(--dur-mid) var(--ease-spring);
+  flex-shrink: 0;
+}
+.menu__tab:hover {
+  color: var(--text);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.menu__tab.active {
+  background: var(--accent);
+  color: #1a1510;
+  border-color: var(--accent);
+  box-shadow: var(--shadow-gold);
+  transform: translateY(-2px);
+}
+
+.menu__category-header { margin-bottom: var(--space-lg); }
+.menu__category-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 4vw, 4.8rem);
+  font-weight: 300;
+  color: var(--text);
+}
+
+/* Menu grid — responsive masonry-like */
+.menu__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+/* Menu card */
+.menu-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  cursor: default;
+  transition: all var(--dur-mid) var(--ease);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.menu-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(201,169,110,.06) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity var(--dur-mid);
+}
+.menu-card:hover::before { opacity: 1; }
+.menu-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md), var(--shadow-gold);
+}
+
+/* Animated state */
+.menu-card.visible { opacity: 1; transform: none; }
+
+.menu-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.6rem;
+}
+
+.menu-card__names { flex: 1; }
+.menu-card__name-en {
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.3;
+  margin-bottom: .4rem;
+}
+.menu-card__name-ar {
+  font-size: 1.4rem;
+  color: var(--text-muted);
+  direction: rtl;
+  font-family: 'Noto Naskh Arabic', serif;
+}
+
+.menu-card__price {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--accent);
+  white-space: nowrap;
+  line-height: 1;
+}
+.menu-card__price::before {
+  content: 'EGP ';
+  font-size: 1rem;
+  letter-spacing: .06em;
+  vertical-align: middle;
+  opacity: .7;
+}
+
+.menu-card__divider {
+  height: 1px;
+  background: var(--border);
+  margin: .4rem 0;
+}
+
+.menu-card__id {
+  font-size: 1.1rem;
+  color: var(--text-light);
+  letter-spacing: .08em;
+}
+
+/* ─────────────────────────────────────────
+   13. EXPERIENCE / CTA SECTION
+───────────────────────────────────────── */
+.experience {
+  position: relative;
+  overflow: hidden;
+  /* REPLACE: add background-image: url('images/experience-bg.jpg'); */
+  background:
+    linear-gradient(180deg, rgba(14,12,9,.7) 0%, rgba(14,12,9,.5) 100%),
+    radial-gradient(ellipse 100% 80% at 50% 50%, #2a200f 0%, #0e0c09 100%);
+}
+
+.experience__bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(201,169,110,.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.experience__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+}
+
+.experience__body {
+  color: rgba(250,248,244,.7);
+  font-size: 1.7rem;
+  line-height: 1.8;
+  margin-bottom: var(--space-lg);
+}
+
+/* ─────────────────────────────────────────
+   14. CONTACT
+───────────────────────────────────────── */
+.contact { background: var(--bg-alt); }
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+@media (max-width: 768px) { .contact__grid { grid-template-columns: 1fr; } }
+
+.contact__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: var(--space-md);
+}
+
+.contact__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.6rem;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+}
+.contact__list i {
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: .2rem;
+}
+
+/* Map */
+.contact__map {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  height: 400px;
+}
+/* Placeholder — remove when real map is added */
+.contact__map-placeholder {
+  width: 100%; height: 100%;
+  background: var(--surface);
+  border: 1.5px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+  color: var(--text-light);
+  font-size: 1.4rem;
+  text-align: center;
+}
+.contact__map-placeholder i { color: var(--accent); width: 32px; height: 32px; }
+
+/* ─────────────────────────────────────────
+   15. FOOTER
+───────────────────────────────────────── */
+.footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-xl);
+}
+
+.footer__inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: var(--space-xl);
+  padding-bottom: var(--space-xl);
+}
+@media (max-width: 768px) {
+  .footer__inner { grid-template-columns: 1fr; gap: var(--space-lg); }
+}
+
+.footer__logo {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 300;
+  letter-spacing: .1em;
+  color: var(--text);
+  display: flex;
+  align-items: baseline;
+  gap: .2rem;
+  margin-bottom: 1.2rem;
+}
+.footer__logo-mark { color: var(--accent); font-size: 3.2rem; }
+
+.footer__tagline {
+  font-size: 1.3rem;
+  color: var(--text-muted);
+  letter-spacing: .06em;
+}
+
+.footer__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+.footer__nav a {
+  font-size: 1.4rem;
+  color: var(--text-muted);
+  transition: color var(--dur-fast);
+}
+.footer__nav a:hover { color: var(--accent); }
+
+.footer__social {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  align-content: flex-start;
+}
+.footer__social-link {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted);
+  transition: all var(--dur-mid) var(--ease-spring);
+}
+.footer__social-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-gold);
+}
+.footer__social-link i { width: 18px; height: 18px; }
+
+.footer__bottom {
+  padding-block: 2.4rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+.footer__bottom p {
+  font-size: 1.3rem;
+  color: var(--text-light);
+}
+
+/* ─────────────────────────────────────────
+   16. SCROLL REVEAL ANIMATIONS
+───────────────────────────────────────── */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+}
+.scroll-reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Stagger children */
+.scroll-reveal:nth-child(2) { transition-delay: .1s; }
+.scroll-reveal:nth-child(3) { transition-delay: .2s; }
+.scroll-reveal:nth-child(4) { transition-delay: .3s; }
+.scroll-reveal:nth-child(5) { transition-delay: .4s; }
+
+/* ─────────────────────────────────────────
+   17. THEME TRANSITION OVERLAY
+───────────────────────────────────────── */
+.theme-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  background: var(--bg);
+  opacity: 0;
+  transition: opacity 80ms;
+}
+.theme-flash.flash { opacity: .4; }
+
+/* ─────────────────────────────────────────
+   18. MISC / UTILITIES
+───────────────────────────────────────── */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap;
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+  </style>
+</head>
+<body class="light-theme" data-theme="light">
+
+  <!-- ═══════════════════════════════════════════════
+       LOADING SCREEN
+  ═══════════════════════════════════════════════ -->
+  <div id="loader" class="loader">
+    <div class="loader__inner">
+      <!-- REPLACE: swap the span below with an <img> tag pointing to your logo -->
+      <div class="loader__logo">
+        <span class="loader__logo-mark">B</span>
+        <span class="loader__logo-text">ARAKAT</span>
+      </div>
+      <div class="loader__bar-wrap">
+        <div class="loader__bar"></div>
+      </div>
+      <p class="loader__tagline">Preparing your experience…</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       THREE.JS CANVAS — mouse-reactive particles
+  ═══════════════════════════════════════════════ -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ═══════════════════════════════════════════════
+       NAVIGATION BAR
+  ═══════════════════════════════════════════════ -->
+  <nav id="navbar" class="navbar">
+    <div class="navbar__inner container">
+
+      <!-- Logo — REPLACE with <img src="your-logo.png" alt="BARAKAT Restaurant" /> -->
+      <a href="#hero" class="navbar__logo smooth-link" aria-label="Home">
+        <span class="navbar__logo-mark">B</span>
+        <span class="navbar__logo-name">ARAKAT</span>
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="navbar__links">
+        <li><a href="#about"      class="navbar__link smooth-link">About</a></li>
+        <li><a href="#menu"       class="navbar__link smooth-link">Menu</a></li>
+        <li><a href="#experience" class="navbar__link smooth-link">Experience</a></li>
+        <li><a href="#contact"    class="navbar__link smooth-link">Contact</a></li>
+      </ul>
+
+      <!-- Actions -->
+      <div class="navbar__actions">
+        <!-- Search -->
+        <button class="navbar__btn" id="search-btn" aria-label="Search menu">
+          <i data-lucide="search"></i>
+        </button>
+        <!-- Theme switcher -->
+        <button class="navbar__btn theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+          <i data-lucide="sun" class="icon-sun"></i>
+          <i data-lucide="moon" class="icon-moon"></i>
+        </button>
+        <!-- Mobile hamburger -->
+        <button class="navbar__btn navbar__hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════
+       MOBILE MENU OVERLAY
+  ═══════════════════════════════════════════════ -->
+  <div class="mobile-nav" id="mobile-nav">
+    <button class="mobile-nav__close" id="mobile-close" aria-label="Close menu">
+      <i data-lucide="x"></i>
+    </button>
+    <ul class="mobile-nav__links">
+      <li><a href="#about"      class="smooth-link mobile-link">About</a></li>
+      <li><a href="#menu"       class="smooth-link mobile-link">Menu</a></li>
+      <li><a href="#experience" class="smooth-link mobile-link">Experience</a></li>
+      <li><a href="#contact"    class="smooth-link mobile-link">Contact</a></li>
+    </ul>
+    <p class="mobile-nav__tagline">Fine Dining & Café</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SEARCH OVERLAY
+  ═══════════════════════════════════════════════ -->
+  <div class="search-overlay" id="search-overlay">
+    <button class="search-overlay__close" id="search-close" aria-label="Close search">
+      <i data-lucide="x"></i>
+    </button>
+    <div class="search-overlay__inner">
+      <p class="search-overlay__label">Search Menu</p>
+      <input type="text" id="search-input" placeholder="e.g. Cheesecake, Pizza, Latte…" autocomplete="off" />
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       HERO SECTION
+  ═══════════════════════════════════════════════ -->
+  <section id="hero" class="hero">
+    <div class="hero__bg">
+      <!-- REPLACE: <img src="images/hero-bg.jpg" alt="" class="hero__bg-img" /> -->
+      <div class="hero__bg-gradient"></div>
+    </div>
+    <div class="hero__content container">
+      <p class="hero__eyebrow reveal-word">Est. 2020 — Cairo, Egypt</p>
+      <h1 class="hero__title">
+        <span class="hero__title-line reveal-line">Where Every</span>
+        <span class="hero__title-line reveal-line italic">Bite Tells</span>
+        <span class="hero__title-line reveal-line">a Story</span>
+      </h1>
+      <p class="hero__subtitle reveal-fade">
+        Artisan desserts · Premium beverages · Handcrafted cuisine
+      </p>
+      <div class="hero__actions reveal-fade">
+        <a href="#menu" class="btn btn--primary smooth-link">Explore Menu</a>
+        <a href="#about" class="btn btn--ghost smooth-link">Our Story</a>
+      </div>
+    </div>
+    <div class="hero__scroll-hint">
+      <span class="hero__scroll-line"></span>
+      <span class="hero__scroll-text">Scroll</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       ABOUT SECTION
+  ═══════════════════════════════════════════════ -->
+  <section id="about" class="about section-pad">
+    <div class="container about__grid">
+
+      <!-- Text -->
+      <div class="about__text">
+        <p class="section-eyebrow scroll-reveal">Our Philosophy</p>
+        <h2 class="section-title scroll-reveal">
+          Crafted with<br /><em>passion & precision</em>
+        </h2>
+        <p class="about__body scroll-reveal">
+          At BARAKAT, we believe that food is the highest form of hospitality.
+          Every dessert, every cup, every plate is a canvas — painted with
+          the finest ingredients and decades of culinary tradition.
+        </p>
+        <ul class="about__pillars">
+          <li class="scroll-reveal"><span class="pillar-icon">✦</span>Locally sourced ingredients</li>
+          <li class="scroll-reveal"><span class="pillar-icon">✦</span>House-made sauces & creams</li>
+          <li class="scroll-reveal"><span class="pillar-icon">✦</span>Seasonal rotating specials</li>
+        </ul>
+      </div>
+
+      <!-- Image mosaic -->
+      <div class="about__mosaic scroll-reveal">
+        <!-- REPLACE each div below with an <img> of your restaurant photos -->
+        <div class="about__img about__img--1">
+          <div class="about__img-placeholder">
+            <span>Food<br/>Photo 1</span>
+          </div>
+        </div>
+        <div class="about__img about__img--2">
+          <div class="about__img-placeholder">
+            <span>Food<br/>Photo 2</span>
+          </div>
+        </div>
+        <div class="about__img about__img--3">
+          <div class="about__img-placeholder">
+            <span>Ambiance<br/>Photo</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Stats row -->
+    <div class="about__stats container">
+      <div class="stat scroll-reveal" data-count="258">
+        <span class="stat__num">0</span>
+        <span class="stat__label">Menu Items</span>
+      </div>
+      <div class="stat scroll-reveal" data-count="5">
+        <span class="stat__num">0</span>
+        <span class="stat__label">Years of Excellence</span>
+      </div>
+      <div class="stat scroll-reveal" data-count="20">
+        <span class="stat__num">0</span>
+        <span class="stat__label">Expert Chefs</span>
+      </div>
+      <div class="stat scroll-reveal" data-count="50000">
+        <span class="stat__num">0</span>
+        <span class="stat__label">Happy Guests</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       MENU SECTION
+       All content loaded dynamically from menu.json
+  ═══════════════════════════════════════════════ -->
+  <section id="menu" class="menu section-pad">
+    <div class="container">
+      <p class="section-eyebrow scroll-reveal">Our Menu</p>
+      <h2 class="section-title scroll-reveal">Explore the <em>full experience</em></h2>
+
+      <!-- Category filter tabs — built by JS from JSON -->
+      <div class="menu__tabs-wrap">
+        <div class="menu__tabs" id="menu-tabs" role="tablist" aria-label="Menu categories"></div>
+        <div class="menu__tabs-fade-left"></div>
+        <div class="menu__tabs-fade-right"></div>
+      </div>
+
+      <!-- Active category title -->
+      <div class="menu__category-header">
+        <h3 id="active-category-title" class="menu__category-title"></h3>
+      </div>
+
+      <!-- Menu item cards — built by JS from JSON -->
+      <div class="menu__grid" id="menu-grid" role="list"></div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       EXPERIENCE / CTA SECTION
+  ═══════════════════════════════════════════════ -->
+  <section id="experience" class="experience section-pad">
+    <div class="experience__bg-overlay"></div>
+    <!-- REPLACE: add background-image via CSS or an <img> element -->
+    <div class="container experience__inner">
+      <p class="section-eyebrow scroll-reveal light">The BARAKAT Experience</p>
+      <h2 class="section-title scroll-reveal light">
+        More than a meal —<br /><em>a memory.</em>
+      </h2>
+      <p class="experience__body scroll-reveal">
+        From intimate dinners to celebratory feasts, BARAKAT provides the
+        perfect backdrop. Book a table and let us take care of the rest.
+      </p>
+      <a href="#contact" class="btn btn--white smooth-link scroll-reveal">Reserve a Table</a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       CONTACT SECTION
+  ═══════════════════════════════════════════════ -->
+  <section id="contact" class="contact section-pad">
+    <div class="container contact__grid">
+
+      <div class="contact__info">
+        <p class="section-eyebrow scroll-reveal">Find Us</p>
+        <h2 class="section-title scroll-reveal">Come visit<br /><em>anytime</em></h2>
+        <ul class="contact__list">
+          <!-- REPLACE placeholder contact details below -->
+          <li class="scroll-reveal">
+            <i data-lucide="map-pin"></i>
+            <span>123 Luxury Street, Cairo, Egypt</span>
+          </li>
+          <li class="scroll-reveal">
+            <i data-lucide="phone"></i>
+            <span>+20 100 000 0000</span>
+          </li>
+          <li class="scroll-reveal">
+            <i data-lucide="mail"></i>
+            <span>hello@barakatrestaurant.com</span>
+          </li>
+          <li class="scroll-reveal">
+            <i data-lucide="clock"></i>
+            <span>Daily: 10:00 AM – 1:00 AM</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Map placeholder -->
+      <div class="contact__map scroll-reveal">
+        <!-- REPLACE with <iframe> Google Maps embed -->
+        <div class="contact__map-placeholder">
+          <i data-lucide="map"></i>
+          <span>Map Embed Placeholder<br/>Replace with Google Maps iframe</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+
+      <!-- Brand -->
+      <div class="footer__brand">
+        <!-- REPLACE with <img src="images/logo-white.png" alt="BARAKAT Restaurant" class="footer__logo-img" /> -->
+        <div class="footer__logo">
+          <span class="footer__logo-mark">B</span>
+          <span class="footer__logo-name">ARAKAT</span>
+        </div>
+        <p class="footer__tagline">Fine Dining & Café · Cairo, Egypt</p>
+      </div>
+
+      <!-- Nav -->
+      <nav class="footer__nav" aria-label="Footer navigation">
+        <a href="#about"      class="smooth-link">About</a>
+        <a href="#menu"       class="smooth-link">Menu</a>
+        <a href="#experience" class="smooth-link">Experience</a>
+        <a href="#contact"    class="smooth-link">Contact</a>
+      </nav>
+
+      <!-- Social — REPLACE href="#" with real social URLs -->
+      <div class="footer__social">
+        <a href="#" aria-label="Instagram" class="footer__social-link">
+          <i data-lucide="instagram"></i>
+        </a>
+        <a href="#" aria-label="Facebook" class="footer__social-link">
+          <i data-lucide="facebook"></i>
+        </a>
+        <a href="#" aria-label="Twitter / X" class="footer__social-link">
+          <i data-lucide="twitter"></i>
+        </a>
+        <a href="#" aria-label="TikTok" class="footer__social-link">
+          <i data-lucide="music-2"></i>
+        </a>
+      </div>
+
+    </div>
+
+    <div class="footer__bottom container">
+      <p>© <span id="copy-year"></span> BARAKAT Restaurant. All rights reserved.</p>
+      <p>Crafted with ♥ in Cairo</p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════
+       MAIN SCRIPT
+  ═══════════════════════════════════════════════ -->
+  <script>
+    /* ═══════════════════════════════════════════════════════════════
+   BARAKAT RESTAURANT — script.js
+   Three.js · Lenis · GSAP · Menu JSON · All interactions
+   ═══════════════════════════════════════════════════════════════ */
+
+'use strict';
+
+/* ─────────────────────────────────────────
+   CONSTANTS & STATE
+───────────────────────────────────────── */
+const MENU_JSON_PATH = 'menu.json'; // ← JSON integration point: change path if needed
+let menuData = null;
+let activeCategory = 0;
+let lenis = null;
+
+/* ─────────────────────────────────────────
+   1. LOADER
+───────────────────────────────────────── */
+function initLoader() {
+  const loader = document.getElementById('loader');
+  // Hide loader after bar animation completes (≈ 2.2 s)
+  setTimeout(() => {
+    loader.classList.add('hide');
+    loader.addEventListener('animationend', () => {
+      loader.style.display = 'none';
+      // Kick off entrance animations once loader is gone
+      triggerHeroEntrance();
+    }, { once: true });
+  }, 2200);
+}
+
+/* ─────────────────────────────────────────
+   2. LENIS — Ultra-smooth scroll
+───────────────────────────────────────── */
+function initLenis() {
+  lenis = new Lenis({
+    duration: 1.2,
+    easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    wheelMultiplier: 1,
+    touchMultiplier: 2,
+  });
+
+  // Tick loop
+  function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+
+  // Integrate with GSAP ScrollTrigger
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(time => lenis.raf(time * 1000));
+  gsap.ticker.lagSmoothing(0);
+
+  // Smooth anchor links
+  document.querySelectorAll('.smooth-link').forEach(link => {
+    link.addEventListener('click', e => {
+      const href = link.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) lenis.scrollTo(target, { offset: -72, duration: 1.6 });
+        // Close mobile menu if open
+        closeMobileNav();
+      }
+    });
+  });
+}
+
+/* ─────────────────────────────────────────
+   3. THREE.JS — Floating particles + mouse-reactive bg
+───────────────────────────────────────── */
+function initThreeJS() {
+  const canvas = document.getElementById('bg-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const scene  = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+  camera.position.z = 5;
+
+  /* ── Particles ── */
+  const PARTICLE_COUNT = 120;
+  const positions = new Float32Array(PARTICLE_COUNT * 3);
+  const scales    = new Float32Array(PARTICLE_COUNT);
+
+  for (let i = 0; i < PARTICLE_COUNT; i++) {
+    positions[i * 3]     = (Math.random() - .5) * 16;
+    positions[i * 3 + 1] = (Math.random() - .5) * 16;
+    positions[i * 3 + 2] = (Math.random() - .5) * 8;
+    scales[i]             = Math.random();
+  }
+
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geometry.setAttribute('aScale',   new THREE.BufferAttribute(scales, 1));
+
+  // Custom shader for premium glow dots
+  const material = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    uniforms: {
+      uTime:         { value: 0 },
+      uMouseX:       { value: 0 },
+      uMouseY:       { value: 0 },
+      uPixelRatio:   { value: renderer.getPixelRatio() },
+      uAccentColor:  { value: new THREE.Color(0xc9a96e) },
+    },
+    vertexShader: /* glsl */`
+      attribute float aScale;
+      uniform float uTime;
+      uniform float uMouseX;
+      uniform float uMouseY;
+      uniform float uPixelRatio;
+
+      varying float vOpacity;
+
+      void main() {
+        vec3 pos = position;
+
+        // Gentle float animation
+        pos.y += sin(uTime * 0.4 + pos.x * 0.8) * 0.15;
+        pos.x += cos(uTime * 0.3 + pos.y * 0.6) * 0.1;
+
+        // Subtle mouse repulsion
+        float dx = pos.x - uMouseX * 8.0;
+        float dy = pos.y - uMouseY * 8.0;
+        float dist = sqrt(dx * dx + dy * dy);
+        float repel = smoothstep(2.0, 0.0, dist) * 0.5;
+        pos.x += dx * repel * 0.08;
+        pos.y += dy * repel * 0.08;
+
+        vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
+        gl_Position = projectionMatrix * mvPos;
+
+        // Size varies with depth
+        float size = aScale * 3.0 + 1.5;
+        gl_PointSize = size * uPixelRatio * (300.0 / -mvPos.z);
+
+        vOpacity = aScale * 0.6 + 0.1;
+      }
+    `,
+    fragmentShader: /* glsl */`
+      uniform vec3 uAccentColor;
+      varying float vOpacity;
+
+      void main() {
+        // Soft circular point
+        float d = distance(gl_PointCoord, vec2(0.5));
+        float alpha = (1.0 - smoothstep(0.35, 0.5, d)) * vOpacity;
+        gl_FragColor = vec4(uAccentColor, alpha);
+      }
+    `,
+  });
+
+  const particles = new THREE.Points(geometry, material);
+  scene.add(particles);
+
+  /* ── Mouse tracking ── */
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+  window.addEventListener('mousemove', e => {
+    mouse.tx = (e.clientX / window.innerWidth)  * 2 - 1;
+    mouse.ty = (e.clientY / window.innerHeight) * 2 - 1;
+  });
+
+  /* ── Resize ── */
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    material.uniforms.uPixelRatio.value = renderer.getPixelRatio();
+  });
+
+  /* ── Animate ── */
+  let clock = 0;
+  function animate() {
+    requestAnimationFrame(animate);
+    clock += 0.01;
+
+    // Smooth mouse lerp
+    mouse.x += (mouse.tx - mouse.x) * 0.04;
+    mouse.y += (mouse.ty - mouse.y) * 0.04;
+
+    material.uniforms.uTime.value   = clock;
+    material.uniforms.uMouseX.value = mouse.x;
+    material.uniforms.uMouseY.value = mouse.y;
+
+    // Very gentle camera drift
+    camera.position.x = mouse.x * 0.3;
+    camera.position.y = mouse.y * 0.2;
+    camera.lookAt(scene.position);
+
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  /* ── Update accent color when theme changes ── */
+  window.__updateParticleTheme = (isDark) => {
+    material.uniforms.uAccentColor.value.set(isDark ? 0xd4ad72 : 0xc9a96e);
+  };
+}
+
+/* ─────────────────────────────────────────
+   4. NAVBAR BEHAVIOR
+───────────────────────────────────────── */
+function initNavbar() {
+  const navbar = document.getElementById('navbar');
+  let lastY = 0;
+
+  // Start transparent
+  navbar.classList.add('navbar--transparent');
+
+  lenis.on('scroll', ({ scroll }) => {
+    if (scroll > 60) {
+      navbar.classList.remove('navbar--transparent');
+      navbar.classList.add('navbar--scrolled');
+    } else {
+      navbar.classList.add('navbar--transparent');
+      navbar.classList.remove('navbar--scrolled');
+    }
+    lastY = scroll;
+  });
+}
+
+/* ─────────────────────────────────────────
+   5. MOBILE NAV
+───────────────────────────────────────── */
+function initMobileNav() {
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobile-nav');
+  const closeBtn  = document.getElementById('mobile-close');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileNav.classList.toggle('open');
+    // Lock / unlock body scroll
+    if (mobileNav.classList.contains('open')) {
+      lenis.stop();
+    } else {
+      lenis.start();
+    }
+  });
+
+  closeBtn.addEventListener('click', closeMobileNav);
+}
+
+function closeMobileNav() {
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobile-nav');
+  hamburger.classList.remove('open');
+  mobileNav.classList.remove('open');
+  if (lenis) lenis.start();
+}
+
+/* ─────────────────────────────────────────
+   6. THEME SWITCHER
+───────────────────────────────────────── */
+function initTheme() {
+  const btn   = document.getElementById('theme-toggle');
+  const html  = document.documentElement;
+  // Flash overlay for smooth theme switch
+  const flash = document.createElement('div');
+  flash.className = 'theme-flash';
+  document.body.appendChild(flash);
+
+  const saved = localStorage.getItem('theme') || 'light';
+  html.dataset.theme = saved;
+  html.className     = saved + '-theme';
+
+  btn.addEventListener('click', () => {
+    const isDark = html.dataset.theme === 'light';
+    // Quick flash
+    flash.classList.add('flash');
+    setTimeout(() => flash.classList.remove('flash'), 150);
+
+    html.dataset.theme = isDark ? 'dark' : 'light';
+    html.className     = (isDark ? 'dark' : 'light') + '-theme';
+    localStorage.setItem('theme', html.dataset.theme);
+
+    // Update Three.js particle color
+    if (window.__updateParticleTheme) window.__updateParticleTheme(isDark);
+  });
+}
+
+/* ─────────────────────────────────────────
+   7. GSAP — Hero entrance animation
+───────────────────────────────────────── */
+function triggerHeroEntrance() {
+  gsap.registerPlugin(ScrollTrigger);
+
+  const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+  // Eyebrow word
+  tl.from('.hero__eyebrow', { y: 30, opacity: 0, duration: .8 })
+
+  // Title lines stagger
+  .from('.hero__title-line', {
+    y: 80,
+    opacity: 0,
+    duration: 1,
+    stagger: .15,
+  }, '-=.4')
+
+  // Subtitle + CTA
+  .from('.hero__subtitle', { y: 20, opacity: 0, duration: .7 }, '-=.5')
+  .from('.hero__actions .btn', {
+    y: 20, opacity: 0, duration: .6, stagger: .12
+  }, '-=.4')
+  .from('.hero__scroll-hint', { opacity: 0, duration: .8 }, '-=.2');
+}
+
+/* ─────────────────────────────────────────
+   8. SCROLL REVEAL (vanilla IntersectionObserver)
+───────────────────────────────────────── */
+function initScrollReveal() {
+  const revealEls = document.querySelectorAll('.scroll-reveal');
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealEls.forEach(el => io.observe(el));
+}
+
+/* ─────────────────────────────────────────
+   9. COUNTING ANIMATION for stats
+───────────────────────────────────────── */
+function initCountingStats() {
+  const stats = document.querySelectorAll('.stat[data-count]');
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el      = entry.target;
+      const target  = parseInt(el.dataset.count, 10);
+      const numEl   = el.querySelector('.stat__num');
+      const dur     = 1600;
+      const start   = performance.now();
+
+      function step(now) {
+        const elapsed = now - start;
+        const t       = Math.min(elapsed / dur, 1);
+        const ease    = 1 - Math.pow(1 - t, 3); // cubic ease-out
+        const val     = Math.round(ease * target);
+        numEl.textContent = target >= 1000
+          ? val.toLocaleString()
+          : val;
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      io.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+
+  stats.forEach(s => io.observe(s));
+}
+
+/* ─────────────────────────────────────────
+   10. MENU — Load from JSON & render
+───────────────────────────────────────── */
+async function loadMenu() {
+  try {
+    // ── JSON integration point ──────────────────────────────────────
+    // Fetches menu.json from the same directory. If your JSON lives
+    // elsewhere, update MENU_JSON_PATH at the top of this file.
+    const res  = await fetch(MENU_JSON_PATH);
+    menuData   = await res.json();
+    renderMenuTabs();
+    renderMenuItems(0);
+  } catch (err) {
+    console.error('Failed to load menu.json:', err);
+    document.getElementById('menu-grid').innerHTML =
+      `<p style="color:var(--text-muted);padding:2rem;">Menu data unavailable. Please ensure menu.json is present.</p>`;
+  }
+}
+
+/* Build category tabs */
+function renderMenuTabs() {
+  const tabsEl = document.getElementById('menu-tabs');
+  tabsEl.innerHTML = '';
+
+  menuData.categories.forEach((cat, i) => {
+    const btn = document.createElement('button');
+    btn.className  = 'menu__tab' + (i === 0 ? ' active' : '');
+    btn.textContent = cat.name;
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+    btn.setAttribute('aria-controls', 'menu-grid');
+
+    btn.addEventListener('click', () => {
+      if (activeCategory === i) return;
+      // Animate out current grid
+      animateGridOut(() => {
+        // Update tab state
+        tabsEl.querySelectorAll('.menu__tab').forEach((t, idx) => {
+          t.classList.toggle('active', idx === i);
+          t.setAttribute('aria-selected', idx === i ? 'true' : 'false');
+        });
+        activeCategory = i;
+        renderMenuItems(i);
+      });
+    });
+
+    tabsEl.appendChild(btn);
+  });
+}
+
+/* Animate grid out */
+function animateGridOut(callback) {
+  const cards = document.querySelectorAll('.menu-card');
+  let done = false;
+  cards.forEach((c, i) => {
+    c.style.transition = `opacity .25s ${i * 20}ms, transform .25s ${i * 20}ms`;
+    c.style.opacity    = '0';
+    c.style.transform  = 'translateY(-12px)';
+  });
+  setTimeout(() => { if (!done) { done = true; callback(); } }, 300);
+}
+
+/* Render items for selected category */
+function renderMenuItems(categoryIndex) {
+  const grid     = document.getElementById('menu-grid');
+  const titleEl  = document.getElementById('active-category-title');
+  const category = menuData.categories[categoryIndex];
+
+  // Update heading
+  titleEl.textContent = category.name;
+
+  // Clear grid
+  grid.innerHTML = '';
+
+  // Build cards with stagger animation
+  category.items.forEach((item, i) => {
+    const card = buildMenuCard(item);
+    grid.appendChild(card);
+
+    // Stagger reveal using requestAnimationFrame
+    const delay = 40 + i * 45;
+    setTimeout(() => {
+      card.style.transition = `opacity .5s ${delay}ms var(--ease), transform .5s ${delay}ms var(--ease)`;
+      card.classList.add('visible');
+    }, 50);
+  });
+
+  // Scroll category title into view nicely
+  if (activeCategory !== 0) {
+    const menuSection = document.getElementById('menu');
+    lenis.scrollTo(menuSection, { offset: -80, duration: 1 });
+  }
+}
+
+/* Build a single menu card DOM element */
+function buildMenuCard(item) {
+  const card = document.createElement('article');
+  card.className = 'menu-card';
+  card.setAttribute('role', 'listitem');
+
+  card.innerHTML = `
+    <div class="menu-card__header">
+      <div class="menu-card__names">
+        <p class="menu-card__name-en">${escapeHtml(item.name_en)}</p>
+        <p class="menu-card__name-ar">${escapeHtml(item.name_ar)}</p>
+      </div>
+      <span class="menu-card__price">${escapeHtml(item.price)}</span>
+    </div>
+    <hr class="menu-card__divider" />
+    <span class="menu-card__id">#${String(item.id).padStart(3, '0')}</span>
+  `;
+
+  // Micro interaction: tilt on hover (desktop only)
+  if (!('ontouchstart' in window)) {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const cx   = rect.left + rect.width  / 2;
+      const cy   = rect.top  + rect.height / 2;
+      const dx   = (e.clientX - cx) / (rect.width  / 2);
+      const dy   = (e.clientY - cy) / (rect.height / 2);
+      card.style.transform = `translateY(-4px) rotateX(${-dy * 3}deg) rotateY(${dx * 3}deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  }
+
+  return card;
+}
+
+/* Utility: escape HTML to prevent XSS */
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = String(str);
+  return div.innerHTML;
+}
+
+/* ─────────────────────────────────────────
+   11. SEARCH
+───────────────────────────────────────── */
+function initSearch() {
+  const searchBtn     = document.getElementById('search-btn');
+  const searchOverlay = document.getElementById('search-overlay');
+  const searchClose   = document.getElementById('search-close');
+  const searchInput   = document.getElementById('search-input');
+  const searchResults = document.getElementById('search-results');
+
+  function openSearch() {
+    searchOverlay.classList.add('open');
+    lenis.stop();
+    setTimeout(() => searchInput.focus(), 200);
+  }
+
+  function closeSearch() {
+    searchOverlay.classList.remove('open');
+    lenis.start();
+    searchInput.value = '';
+    searchResults.innerHTML = '';
+  }
+
+  searchBtn.addEventListener('click', openSearch);
+  searchClose.addEventListener('click', closeSearch);
+
+  // Close on backdrop click
+  searchOverlay.addEventListener('click', e => {
+    if (e.target === searchOverlay) closeSearch();
+  });
+
+  // ESC key closes
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (searchOverlay.classList.contains('open')) closeSearch();
+      if (document.getElementById('mobile-nav').classList.contains('open')) closeMobileNav();
+    }
+  });
+
+  // Live search
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    if (!q || !menuData) { searchResults.innerHTML = ''; return; }
+
+    // Search across all categories and items
+    const results = [];
+    menuData.categories.forEach(cat => {
+      cat.items.forEach(item => {
+        if (
+          item.name_en.toLowerCase().includes(q) ||
+          item.name_ar.includes(q)
+        ) {
+          results.push({ item, cat: cat.name });
+        }
+      });
+    });
+
+    if (results.length === 0) {
+      searchResults.innerHTML = `<p class="search-no-result">No items found for "<strong>${escapeHtml(q)}</strong>"</p>`;
+      return;
+    }
+
+    // Show up to 20 results
+    searchResults.innerHTML = results.slice(0, 20).map((r, i) => `
+      <div class="search-result-item" style="animation-delay:${i * 30}ms">
+        <div class="search-result-item__left">
+          <span class="search-result-item__name">${highlight(r.item.name_en, q)}</span>
+          <span class="search-result-item__cat">${escapeHtml(r.cat)}</span>
+        </div>
+        <span class="search-result-item__price">EGP ${escapeHtml(r.item.price)}</span>
+      </div>
+    `).join('');
+  });
+}
+
+/* Highlight matched text */
+function highlight(text, query) {
+  const escaped = escapeHtml(text);
+  const re      = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi');
+  return escaped.replace(re, `<mark style="background:rgba(201,169,110,.35);border-radius:2px;color:inherit;">$1</mark>`);
+}
+
+/* ─────────────────────────────────────────
+   12. FOOTER YEAR
+───────────────────────────────────────── */
+function setFooterYear() {
+  const el = document.getElementById('copy-year');
+  if (el) el.textContent = new Date().getFullYear();
+}
+
+/* ─────────────────────────────────────────
+   13. INIT — Boot sequence
+───────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  // Render Lucide icons
+  lucide.createIcons();
+
+  // Boot sequence
+  initLoader();
+  initLenis();
+  initThreeJS();
+  initTheme();
+  initNavbar();
+  initMobileNav();
+  initSearch();
+  initScrollReveal();
+  initCountingStats();
+  loadMenu();       // ← Fetches menu.json and builds the menu
+  setFooterYear();
+});
+  </script>
+</body>
+</html>
